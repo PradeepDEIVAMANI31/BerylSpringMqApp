@@ -2,7 +2,9 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
 	<modelVersion>4.0.0</modelVersion>
+
 	<groupId>com.beryl.consulting</groupId>
 	<artifactId>beryl-Spring-Api-App</artifactId>
 	<version>1.0</version>
@@ -24,12 +26,13 @@
 		<liquibase.version>4.23.2</liquibase.version>
 		<h2.version>2.1.214</h2.version>
 		<maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
-		<spring.boot.maven.plugin.version>${spring.boot.version}</spring.boot.maven.plugin.version>
 	</properties>
 
+	<!-- ONLY VERSION MANAGEMENT -->
 	<dependencyManagement>
 		<dependencies>
-			<!-- Import Spring Boot BOM to manage versions of all spring-boot dependencies -->
+
+			<!-- Spring Boot BOM -->
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-dependencies</artifactId>
@@ -38,18 +41,11 @@
 				<scope>import</scope>
 			</dependency>
 
-			<!-- Specific dependencies with versions (optional) -->
+			<!-- Extra libs with explicit versions -->
 			<dependency>
 				<groupId>org.springframework.batch</groupId>
 				<artifactId>spring-batch-test</artifactId>
 				<version>${spring.batch.version}</version>
-			</dependency>
-
-			<dependency>
-				<groupId>com.h2database</groupId>
-				<artifactId>h2</artifactId>
-				<version>${h2.version}</version>
-				<scope>runtime</scope>
 			</dependency>
 
 			<dependency>
@@ -59,17 +55,25 @@
 			</dependency>
 
 			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>${h2.version}</version>
+			</dependency>
+
+			<dependency>
 				<groupId>org.projectlombok</groupId>
 				<artifactId>lombok</artifactId>
 				<version>${lombok.version}</version>
 				<optional>true</optional>
 			</dependency>
+
 		</dependencies>
 	</dependencyManagement>
 
 	<build>
 		<pluginManagement>
 			<plugins>
+
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
@@ -90,15 +94,11 @@
 				<plugin>
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
-					<version>${spring.boot.maven.plugin.version}</version>
+					<version>${spring.boot.version}</version>
 				</plugin>
+
 			</plugins>
 		</pluginManagement>
 	</build>
-
-
-
-
-
 
 </project>
